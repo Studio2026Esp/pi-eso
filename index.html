@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://pieso.es/" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="shortcut icon" href="assets/favicon.ico" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=cursos-2" />
 </head>
 <body>
   <div class="mobile-overlay" id="mobileOverlay"></div>
@@ -39,8 +39,11 @@
         <span></span><span></span><span></span>
       </button>
       <div class="nav-links" id="navLinks">
-        <a href="#top">Inicio</a>
         <a href="cursos/1eso.html">1º ESO</a>
+        <button type="button" class="nav-unavailable" data-unavailable-course aria-label="2º ESO, no disponible">2º ESO</button>
+        <button type="button" class="nav-unavailable" data-unavailable-course aria-label="3º ESO, no disponible">3º ESO</button>
+        <button type="button" class="nav-unavailable" data-unavailable-course aria-label="4º ESO, no disponible">4º ESO</button>
+        
       </div>
     </nav>
 
@@ -48,11 +51,11 @@
       <div class="hero-copy scroll-pop">
         <span class="pill">Plataforma para estudiantes de la ESO</span>
         <div class="hero-panel">
-          <div class="hero-badge bounce">1.º ESO</div>
+          <div class="hero-badge bounce">Novedad</div>
           <h1><span class="brand-mark">PI <img src="assets/pi-mascot.png" alt="" aria-hidden="true" class="brand-mascot"> ESO</span></h1>
           <p class="subtitle">Aprende Matemáticas de forma clara y guiada: accede a <strong>temarios</strong>, practica con <strong>ejercicios autocorregibles</strong> y utiliza herramientas como factorización, mcm y MCD para reforzar lo aprendido paso a paso.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary pulse" href="#niveles">Explorar 1.º de ESO</a>
+            <a class="btn btn-primary pulse" href="#niveles">Explorar cursos</a>
           </div>
         </div>
       </div>
@@ -68,9 +71,9 @@
     </section>
 
     <div class="mini-marquee">
-      <div class="mini-marquee-track" aria-hidden="true">
-        <span>Números naturales</span><span>Redondeo</span><span>Truncamiento</span><span>Divisibilidad</span><span>Factores primos</span><span>MCD y mcm</span><span>Números enteros</span><span>Valor absoluto</span><span>Potencias y raíces</span><span>Números romanos</span>
-        <span>Números naturales</span><span>Redondeo</span><span>Truncamiento</span><span>Divisibilidad</span><span>Factores primos</span><span>MCD y mcm</span><span>Números enteros</span><span>Valor absoluto</span><span>Potencias y raíces</span><span>Números romanos</span>
+      <div class="mini-marquee-track">
+        <span>Números naturales</span><span>Divisibilidad</span><span>Números enteros</span><span>Potencias</span><span>Números romanos</span><span>Fracciones y decimales</span><span>Proporcionalidad y porcentajes</span><span>Álgebra</span><span>Geometría</span><span>Funciones</span><span>Estadística y probabilidad</span><span>Números racionales</span><span>Potencias y raíces</span><span>Polinomios</span><span>Ecuaciones y sistemas</span><span>Números reales</span><span>Ecuaciones e inecuaciones</span><span>Trigonometría</span><span>Geometría analítica</span>
+        <span>Números naturales</span><span>Divisibilidad</span><span>Números enteros</span><span>Potencias</span><span>Números romanos</span><span>Fracciones y decimales</span><span>Proporcionalidad y porcentajes</span><span>Álgebra</span><span>Geometría</span><span>Funciones</span><span>Estadística y probabilidad</span><span>Números racionales</span><span>Potencias y raíces</span><span>Polinomios</span><span>Ecuaciones y sistemas</span><span>Números reales</span><span>Ecuaciones e inecuaciones</span><span>Trigonometría</span><span>Geometría analítica</span>
       </div>
     </div>
   </header>
@@ -78,12 +81,15 @@
   <main>
     <section id="niveles" class="section section-cards">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           
-          <h2>Matemáticas de 1.º de ESO</h2>
+          <h2>Cursos</h2>
         </div>
         <div class="level-grid">
-          <a class="level-card" href="cursos/1eso.html"><h3>Temario y ejercicios</h3><p>Números naturales, divisibilidad, números enteros, potencias y números romanos.</p><span class="level-link">Entrar</span></a>
+          <a class="level-card reveal" href="cursos/1eso.html"><h3>1º ESO</h3><p>Empieza con recursos básicos y actividades guiadas.</p><span class="level-link">Entrar</span></a>
+          <div class="level-card reveal unavailable-course-card" data-unavailable-course><span class="police-tape" aria-hidden="true">No disponible</span><h3>2º ESO</h3><p>Refuerza contenidos y practica con más variedad.</p><button type="button" class="level-link" aria-label="Entrar en 2º ESO, no disponible">Entrar</button></div>
+          <div class="level-card reveal unavailable-course-card" data-unavailable-course><span class="police-tape" aria-hidden="true">No disponible</span><h3>3º ESO</h3><p>Trabaja con más autonomía y retos progresivos.</p><button type="button" class="level-link" aria-label="Entrar en 3º ESO, no disponible">Entrar</button></div>
+          <div class="level-card reveal unavailable-course-card" data-unavailable-course><span class="police-tape" aria-hidden="true">No disponible</span><h3>4º ESO</h3><p>Organiza el estudio y afianza lo más importante.</p><button type="button" class="level-link" aria-label="Entrar en 4º ESO, no disponible">Entrar</button></div>
         </div>
       </div>
     </section>
@@ -103,6 +109,6 @@
     </div>
   <div class="footer-legal-links"><a href="/politicas/privacidad.html">Privacidad</a><a href="/politicas/cookies.html">Cookies</a><a href="javascript:googlefc.callbackQueue.push(googlefc.showRevocationMessage)">Gestionar privacidad</a></div></footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=cursos-2"></script>
 </body>
 </html>

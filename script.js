@@ -100,6 +100,33 @@ if (presentation) {
   showPresentationSlide(0);
 }
 
+// Cursos no disponibles: cinta de aviso en tarjetas y en el menú superior
+const unavailableCourses = document.querySelectorAll('[data-unavailable-course]');
+unavailableCourses.forEach(item => {
+  item.addEventListener('click', (event) => {
+    event.preventDefault();
+
+    if (item.classList.contains('unavailable-course-card')) {
+      const tape = item.querySelector('.police-tape');
+      if (!tape) return;
+      tape.classList.remove('fall-and-return');
+      void tape.offsetWidth;
+      tape.classList.add('fall-and-return');
+      return;
+    }
+
+    if (item.classList.contains('nav-unavailable')) {
+      item.querySelector('.nav-link-tape')?.remove();
+      const tape = document.createElement('span');
+      tape.className = 'nav-link-tape';
+      tape.textContent = 'No disponible';
+      tape.setAttribute('aria-hidden', 'true');
+      item.appendChild(tape);
+      tape.addEventListener('animationend', () => tape.remove(), { once: true });
+    }
+  });
+});
+
 // Ejercicios autocorregibles
 const quiz = document.querySelector('[data-quiz] .auto-quiz');
 if (quiz) {
