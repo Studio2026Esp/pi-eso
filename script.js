@@ -55,15 +55,6 @@ document.querySelectorAll('.solution-toggle').forEach(btn => {
   });
 });
 
-// Mensaje para temarios o contenidos todavía sin documento adjunto
-const unavailableMessage = 'Información no disponible aún.';
-document.querySelectorAll('.unavailable-trigger').forEach(element => {
-  element.addEventListener('click', (event) => {
-    event.preventDefault();
-    alert(unavailableMessage);
-  });
-});
-
 // Presentaciones convertidas desde PDF: navegación anterior/siguiente
 const presentation = document.querySelector('[data-presentation]');
 if (presentation) {
@@ -109,38 +100,25 @@ if (presentation) {
   showPresentationSlide(0);
 }
 
-// Cursos no disponibles: cinta de aviso en tarjetas y en el menú superior
-const unavailableCourses = document.querySelectorAll('[data-unavailable-course]');
-unavailableCourses.forEach(item => {
-  item.addEventListener('click', (event) => {
-    event.preventDefault();
-
-    if (item.classList.contains('unavailable-course-card')) {
-      const tape = item.querySelector('.police-tape');
-      if (!tape) return;
-      tape.classList.remove('fall-and-return');
-      void tape.offsetWidth;
-      tape.classList.add('fall-and-return');
-      return;
-    }
-
-    if (item.classList.contains('nav-unavailable')) {
-      item.querySelector('.nav-link-tape')?.remove();
-      const tape = document.createElement('span');
-      tape.className = 'nav-link-tape';
-      tape.textContent = 'No disponible';
-      tape.setAttribute('aria-hidden', 'true');
-      item.appendChild(tape);
-      tape.addEventListener('animationend', () => tape.remove(), { once: true });
-      toggleMenu(false);
-    }
-  });
-});
-
 // Ejercicios autocorregibles
 const quiz = document.querySelector('[data-quiz] .auto-quiz');
 if (quiz) {
-  const normalizeAnswer = (value) => value.toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/[.\s,]/g, '').toLowerCase();
+  // Distinguir las comas decimales de los puntos de millares de los enunciados.
+  const normalizeAnswer = (value, expected) => {
+    const text = value.toString().trim().replace(/−/g, '-');
+    if (!/^-?\d+(?:,\d+)?$/.test(expected)) {
+      return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+    let numeric = text;
+    if (!expected.includes(',') && /^[+-]?[1-9]\d{0,2}(?:\.\d{3})+$/.test(text)) {
+      numeric = text.replace(/\./g, '');
+    } else if (/^[+-]?[1-9]\d{0,2}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?$/.test(text)) {
+      numeric = text.replace(/\s/g, '');
+    }
+    if (!/^[+-]?\d+(?:[.,]\d+)?$/.test(numeric)) return '';
+    return numeric.replace(',', '.').replace(/^\+/, '').replace(/^(-?)0+(?=\d)/, '$1')
+      .replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+  };
   const parseFactorizationAnswer = (value) => {
     const superscripts = { '⁰':'0', '¹':'1', '²':'2', '³':'3', '⁴':'4', '⁵':'5', '⁶':'6', '⁷':'7', '⁸':'8', '⁹':'9' };
     let text = value.toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -148,7 +126,7 @@ if (quiz) {
     if (text.includes('=')) text = text.split('=').pop();
     text = text.replace(/\s+/g, '').replace(/,/g, '.');
     if (!text) return '';
-    const tokens = text.split(/[·*x×]/).filter(Boolean);
+    const tokens = text.split(/[·*x×]/);
     if (!tokens.length) return '';
     const expanded = [];
     for (const token of tokens) {
@@ -156,7 +134,7 @@ if (quiz) {
       if (!match) return '';
       const base = Number(match[1]);
       const exponent = match[2] ? Number(match[2]) : 1;
-      if (!Number.isInteger(base) || !Number.isInteger(exponent) || base <= 1 || exponent < 1) return '';
+      if (!Number.isInteger(base) || !Number.isInteger(exponent) || base <= 1 || exponent < 1 || exponent > 53) return '';
       for (let i = 0; i < exponent; i += 1) expanded.push(base);
     }
     return expanded.sort((a, b) => a - b).join('x');
@@ -171,8 +149,8 @@ if (quiz) {
     inputs.forEach(input => {
       const feedback = input.closest('.quiz-card')?.querySelector('.quiz-feedback');
       const answerType = input.dataset.answerType || '';
-      const expectedAnswers = (input.dataset.answer || '').split('|').map(answer => answerType === 'factorization' ? parseFactorizationAnswer(answer) : normalizeAnswer(answer));
-      const given = answerType === 'factorization' ? parseFactorizationAnswer(input.value || '') : normalizeAnswer(input.value || '');
+      const expectedAnswers = (input.dataset.answer || '').split('|').map(answer => answerType === 'factorization' ? parseFactorizationAnswer(answer) : normalizeAnswer(answer, answer));
+      const given = answerType === 'factorization' ? parseFactorizationAnswer(input.value || '') : normalizeAnswer(input.value || '', input.dataset.answer);
       const isCorrect = given !== '' && expectedAnswers.includes(given);
 
       input.classList.toggle('is-correct', isCorrect);
